@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: legendary-rohan-6aa03112aa-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-ed9fef-coll-8057b27abfd147ad9f8057994607909e/ # e.g. /infallible-naveen-... legendary-rohan-6aa03112aa/
+  scaleTargetRef:
+    name: legendary-rohan-6aa03112aa-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: legendary-rohan-6aa03112aa-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
